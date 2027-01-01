@@ -1,0 +1,68 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  background: #f7f6f2;
+  color: #222;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.hidden { display: none; }
+#aboutBox {
+  padding: 16px;
+  border: 1px solid #222;
+  margin-bottom: 16px;
+  background: #fff;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+#tagList button {
+  margin-right: 6px;
+  margin-bottom: 6px;
+  padding: 4px 10px;
+  border: 1px solid #222;
+  background: #fff;
+  cursor: pointer;
+}
+#tagList button.active { background: #222; color: #fff; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.card {
+  border: 1px solid #222;
+  background: #fff;
+  padding: 12px;
+}
+.card img, .card iframe { width: 100%; border: 1px solid #ddd; margin-bottom: 8px; }
+.card .meta { font-size: 12px; color: #666; margin-bottom: 6px; }
+.card h3 { font-size: 16px; margin-bottom: 6px; }
+.center { text-align: center; margin: 24px 0; }
+.guestbook {
+  border-top: 1px solid #222;
+  padding-top: 20px;
+  margin-top: 40px;
+}
+#gbForm { display: flex; gap: 8px; margin: 12px 0; }
+#gbForm input { padding: 6px; border: 1px solid #222; }
+#gbMsg { flex: 1; }
+#gbList li {
+  list-style: none;
+  padding: 8px 0;
+  border-bottom: 1px dashed #ccc;
+  font-size: 14px;
+}

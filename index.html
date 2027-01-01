@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Archive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>My Archive</h1>
+    <button id="aboutBtn">ABOUT</button>
+  </header>
+
+  <section id="aboutBox" class="hidden">
+    <p>이곳에 짧은 자기소개나 연락처를 적습니다.</p>
+  </section>
+
+  <nav class="controls">
+    <div id="tagList"></div>
+    <input type="text" id="searchInput" placeholder="Search...">
+  </nav>
+
+  <main id="feed" class="grid"></main>
+  <div class="center">
+    <button id="loadMoreBtn">Load More</button>
+  </div>
+
+  <section class="guestbook">
+    <h2>방명록</h2>
+    <form id="gbForm">
+      <input type="text" id="gbName" placeholder="이름" required>
+      <input type="text" id="gbMsg" placeholder="한마디 남기기..." required>
+      <button type="submit">전송</button>
+    </form>
+    <ul id="gbList"></ul>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
