@@ -72,6 +72,7 @@ body {
   cursor: pointer;
   display: flex;
   flex-direction: column;
+    white-space: pre-wrap;
 }
 .post-card:hover { background: #f0f0f0; }
 .post-card .p-title { text-align: center; font-weight: 500; }
