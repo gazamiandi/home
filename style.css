@@ -1,68 +1,131 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-  background: #f7f6f2;
-  color: #222;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 24px 16px;
-}
-header {
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: #f5f5f5;
+  color: #333;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #222;
-  padding-bottom: 12px;
-  margin-bottom: 16px;
+  justify-content: center;
+  padding: 60px 16px;
 }
-.hidden { display: none; }
-#aboutBox {
-  padding: 16px;
-  border: 1px solid #222;
-  margin-bottom: 16px;
-  background: #fff;
-}
-.controls {
+
+.wrapper {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 20px;
+  width: 100%;
+  max-width: 820px;
+  background: #fafafa;
+  border-top: 1px solid #d4d4d4;
+  border-left: 1px solid #d4d4d4;
 }
-#tagList button {
-  margin-right: 6px;
-  margin-bottom: 6px;
-  padding: 4px 10px;
-  border: 1px solid #222;
-  background: #fff;
+
+/* 공통 셀 테두리 (오른쪽, 아래쪽만 그어서 선 겹침 방지) */
+.cell {
+  border-right: 1px solid #d4d4d4;
+  border-bottom: 1px solid #d4d4d4;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+
+/* 왼쪽 사이드바 */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cover-img {
+  border-right: 1px solid #d4d4d4;
+  border-bottom: 1px solid #d4d4d4;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+.cover-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.split {
+  display: flex;
+  padding: 0;
+}
+.split > * {
+  flex: 1;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
   cursor: pointer;
+  text-align: left;
 }
-#tagList button.active { background: #222; color: #fff; }
-.grid {
+.split > *:first-child { border-right: 1px solid #d4d4d4; }
+.split button:hover { background: #efefef; }
+
+/* 오른쪽 메인 영역 */
+.main-area {
+  flex: 1;
+  min-width: 0;
+}
+.hidden { display: none !important; }
+
+/* 목록(list) 2열 격자 */
+.grid-view {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
+  grid-template-columns: 1fr 1fr;
 }
-.card {
-  border: 1px solid #222;
-  background: #fff;
+.post-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.post-card:hover { background: #f0f0f0; }
+.post-card .p-title { text-align: center; font-weight: 500; }
+.post-card .p-date { font-size: 12px; color: #666; }
+.post-card .p-excerpt {
+  line-height: 1.6;
+  height: 120px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+}
+
+/* 상세 뷰 */
+.split-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.detail-body {
+  min-height: 220px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+/* 댓글 표 */
+.comment-row {
+  display: flex;
+  border-right: 1px solid #d4d4d4;
+  border-bottom: 1px solid #d4d4d4;
+}
+.comment-row textarea {
+  flex: 1;
+  border: none;
   padding: 12px;
+  resize: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
 }
-.card img, .card iframe { width: 100%; border: 1px solid #ddd; margin-bottom: 8px; }
-.card .meta { font-size: 12px; color: #666; margin-bottom: 6px; }
-.card h3 { font-size: 16px; margin-bottom: 6px; }
-.center { text-align: center; margin: 24px 0; }
-.guestbook {
-  border-top: 1px solid #222;
-  padding-top: 20px;
-  margin-top: 40px;
+.comment-btns {
+  width: 90px;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #d4d4d4;
 }
-#gbForm { display: flex; gap: 8px; margin: 12px 0; }
-#gbForm input { padding: 6px; border: 1px solid #222; }
-#gbMsg { flex: 1; }
-#gbList li {
-  list-style: none;
-  padding: 8px 0;
-  border-bottom: 1px dashed #ccc;
-  font-size: 14px;
+.comment-btns button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
 }
+.comment-btns button:first-child { border-bottom: 1px solid #d4d4d4; }
+.comment-btns button:hover { background: #efefef; }
+.split input { outline: none; }
