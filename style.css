@@ -1,4 +1,5 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
   font-family: "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   background: #ffffff;
@@ -9,22 +10,22 @@ body {
 }
 
 .wrapper {
-display: flex;
+  display: flex;
   width: 100%;
   max-width: 820px;
-  height: 420px; /* 왼쪽 사이드바 크기에 맞춰 조절하세요 (예: 420px ~ 480px) */
+  height: 420px; /* 왼쪽 총 높이 = 사진(300px) + 아래 3줄(약 120px) */
   background: #ffffff;
-  border-top: 1px solid #d4d4d4;
-  border-left: 1px solid #d4d4d4;
+  border: 1px solid #d4d4d4;
   overflow: hidden;
 }
 
-/* 공통 셀 테두리 (오른쪽, 아래쪽만 그어서 선 겹침 방지) */
+/* 공통 셀 테두리 */
 .cell {
   border-right: 1px solid #d4d4d4;
   border-bottom: 1px solid #d4d4d4;
   padding: 12px 14px;
   font-size: 13px;
+  background: #ffffff;
 }
 
 /* 왼쪽 사이드바 */
@@ -33,12 +34,24 @@ display: flex;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-}
-.cover-img {
+  height: 100%;
   border-right: 1px solid #d4d4d4;
+  background: #ffffff;
+}
+.sidebar .cell {
+  border-right: none;
+}
+.sidebar .cell:last-child {
+  border-bottom: none;
+  flex: 1;
+}
+
+.cover-img {
+  height: 300px; /* 사진 영역 높이 고정 (더 길게 하려면 340px 등으로 늘리고 위 .wrapper height도 같은 만큼 늘리세요) */
+  flex-shrink: 0;
   border-bottom: 1px solid #d4d4d4;
-  aspect-ratio: 3 / 4;
   overflow: hidden;
+  background: #ffffff;
 }
 .cover-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -50,7 +63,7 @@ display: flex;
   flex: 1;
   padding: 10px 12px;
   border: none;
-  background: transparent;
+  background: #ffffff;
   font-size: 13px;
   cursor: pointer;
   text-align: left;
@@ -63,22 +76,37 @@ display: flex;
   flex: 1;
   min-width: 0;
   height: 100%;
-  overflow-y: auto; /* 게시글이 늘어나면 여기서만 스크롤 */
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
 }
+
+/* 얇은 스크롤바 */
+.main-area::-webkit-scrollbar { width: 5px; }
+.main-area::-webkit-scrollbar-thumb { background: #d4d4d4; }
+.main-area::-webkit-scrollbar-track { background: #ffffff; }
+
 .hidden { display: none !important; }
 
 /* 목록(list) 2열 격자 */
 .grid-view {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  background: #ffffff;
 }
 .post-card {
   cursor: pointer;
   display: flex;
   flex-direction: column;
-    white-space: pre-wrap;
+  border-right: 1px solid #d4d4d4;
+  border-bottom: 1px solid #d4d4d4;
+  background: #ffffff;
 }
+.post-card:nth-child(2n) { border-right: none; }
+.post-card .cell { border-right: none; }
+.post-card .cell:last-child { border-bottom: none; }
 .post-card:hover { background: #ffffff; }
+
 .post-card .p-title { text-align: left; font-weight: 500; }
 .post-card .p-date { font-size: 12px; color: #666; }
 .post-card .p-excerpt {
@@ -88,9 +116,12 @@ display: flex;
   display: -webkit-box;
   -webkit-line-clamp: 5;
   -webkit-box-orient: vertical;
+  white-space: pre-wrap;
 }
 
 /* 상세 뷰 */
+.detail-view { background: #ffffff; }
+.detail-view .cell { border-right: none; }
 .split-header {
   display: flex;
   justify-content: space-between;
@@ -105,15 +136,15 @@ display: flex;
 /* 댓글 표 */
 .comment-row {
   display: flex;
-  border-right: 1px solid #d4d4d4;
   border-bottom: 1px solid #d4d4d4;
+  background: #ffffff;
 }
 .comment-row textarea {
   flex: 1;
   border: none;
   padding: 12px;
   resize: none;
-  background: transparent;
+  background: #ffffff;
   font-family: inherit;
   font-size: 13px;
   outline: none;
@@ -123,14 +154,15 @@ display: flex;
   display: flex;
   flex-direction: column;
   border-left: 1px solid #d4d4d4;
+  background: #ffffff;
 }
 .comment-btns button {
   flex: 1;
   border: none;
-  background: transparent;
+  background: #ffffff;
   cursor: pointer;
   font-size: 12px;
 }
 .comment-btns button:first-child { border-bottom: 1px solid #d4d4d4; }
 .comment-btns button:hover { background: #ffffff; }
-.split input { outline: none; }
+.split input { outline: none; background: #ffffff; }
