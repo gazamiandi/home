@@ -9,12 +9,14 @@ body {
 }
 
 .wrapper {
-  display: flex;
+display: flex;
   width: 100%;
   max-width: 820px;
+  height: 440px; /* 왼쪽 사이드바 크기에 맞춰 조절하세요 (예: 420px ~ 480px) */
   background: #fafafa;
   border-top: 1px solid #d4d4d4;
   border-left: 1px solid #d4d4d4;
+  overflow: hidden;
 }
 
 /* 공통 셀 테두리 (오른쪽, 아래쪽만 그어서 선 겹침 방지) */
@@ -60,6 +62,8 @@ body {
 .main-area {
   flex: 1;
   min-width: 0;
+  height: 100%;
+  overflow-y: auto; /* 게시글이 늘어나면 여기서만 스크롤 */
 }
 .hidden { display: none !important; }
 
@@ -75,7 +79,7 @@ body {
     white-space: pre-wrap;
 }
 .post-card:hover { background: #ffffff; }
-.post-card .p-title { text-align: center; font-weight: 500; }
+.post-card .p-title { text-align: left; font-weight: 500; }
 .post-card .p-date { font-size: 12px; color: #666; }
 .post-card .p-excerpt {
   line-height: 1.6;
