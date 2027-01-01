@@ -3,39 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Archive</title>
+  <title>So call me anything</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>My Archive</h1>
-    <button id="aboutBtn">ABOUT</button>
-  </header>
+  <div class="wrapper">
+    <!-- 왼쪽 사이드바 -->
+    <aside class="sidebar">
+      <div class="cover-img">
+        <img src="https://drive.google.com/thumbnail?id=대표사진_파일ID&sz=w600" alt="cover">
+      </div>
+      <div class="cell">01</div>
+      <div class="cell">So call me anything</div>
+      <div class="cell split">
+        <button id="menuBtn">menu</button>
+        <button id="listBtn">list</button>
+      </div>
+    </aside>
 
-  <section id="aboutBox" class="hidden">
-    <p>이곳에 짧은 자기소개나 연락처를 적습니다.</p>
-  </section>
+    <!-- 오른쪽 메인 영역 -->
+    <main class="main-area">
+      <!-- 1. 목록(list) 뷰 -->
+      <div id="listView" class="grid-view"></div>
 
-  <nav class="controls">
-    <div id="tagList"></div>
-    <input type="text" id="searchInput" placeholder="Search...">
-  </nav>
-
-  <main id="feed" class="grid"></main>
-  <div class="center">
-    <button id="loadMoreBtn">Load More</button>
+      <!-- 2. 상세(글 읽기) 뷰 -->
+      <div id="detailView" class="detail-view hidden">
+        <div class="cell split-header">
+          <span id="dTitle"></span>
+          <span id="dDate"></span>
+        </div>
+        <div class="cell detail-body" id="dContent"></div>
+        
+        <!-- 표 형태 댓글창 -->
+        <div class="cell">댓글</div>
+        <form id="commentForm">
+          <div class="cell split">
+            <input type="text" id="cName" placeholder="닉네임" required>
+            <input type="password" id="cPw" placeholder="비밀번호">
+          </div>
+          <div class="comment-row">
+            <textarea id="cMsg" placeholder="내용을 입력하세요" required></textarea>
+            <div class="comment-btns">
+              <button type="button" id="cSecretBtn">공개</button>
+              <button type="submit">보내기</button>
+            </div>
+          </div>
+        </form>
+        <div id="commentList"></div>
+      </div>
+    </main>
   </div>
-
-  <section class="guestbook">
-    <h2>방명록</h2>
-    <form id="gbForm">
-      <input type="text" id="gbName" placeholder="이름" required>
-      <input type="text" id="gbMsg" placeholder="한마디 남기기..." required>
-      <button type="submit">전송</button>
-    </form>
-    <ul id="gbList"></ul>
-  </section>
-
   <script src="script.js"></script>
 </body>
 </html>
