@@ -1,4 +1,4 @@
-const API_URL = "여기에_복사한_APPS_SCRIPT_웹앱_URL_붙여넣기";
+const API_URL = "https://script.google.com/macros/s/AKfycbxydpq5Mayqhmm0fvR_2HsfExC6c_Upom9PMOkmokkwgPIbVl-vN_6LEVLHRU_jzpym/exec";
 
 let allPosts = [];
 let currentTag = "ALL";
